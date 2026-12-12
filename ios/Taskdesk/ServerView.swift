@@ -64,7 +64,7 @@ struct ServerView: View {
                     Label(Host.isServer ? tr("Disconnect from the server") : tr("Disconnect from Taskdesk"), systemImage: "rectangle.portrait.and.arrow.right")
                 }
             } header: { Text(tr("Switch or disconnect")) } footer: {
-                Text(Host.isServer ? tr("This {device} forgets the server. To switch to another server, disconnect and connect to it: press ⇧I in Taskdesk on your computer and scan the code, or open a join code of the Taskdesk network.", ["device": Device.name]) : tr("This {device} forgets Taskdesk. To switch to another server, disconnect and connect to it: press ⇧I in Taskdesk on your computer and scan the code, or open a join code of the Taskdesk network.", ["device": Device.name]))
+                Text(Host.isServer ? tr("This {device} forgets the server. To switch to another server, disconnect and connect to it: press ⇧I in Taskdesk on your computer and scan the code, or open an invite link of the Taskdesk network.", ["device": Device.name]) : tr("This {device} forgets Taskdesk. To switch to another server, disconnect and connect to it: press ⇧I in Taskdesk on your computer and scan the code, or open an invite link of the Taskdesk network.", ["device": Device.name]))
             }
         }
         .navigationTitle(Host.isServer ? tr("Server") : "Taskdesk")

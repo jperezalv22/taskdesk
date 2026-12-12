@@ -177,12 +177,12 @@ class Store(app: Application) : AndroidViewModel(app) {
 
     fun setAutoNext(on: Boolean) { autoNext.value = on; prefs.edit().putBoolean("autoNext", on).apply() }
 
-    /** A join code is being used (the node joins the Taskdesk network); its error when it failed. */
+    /** An invite link is being used (the node joins the Taskdesk network); its error when it failed. */
     val joining = MutableStateFlow(false)
     val joinError = MutableStateFlow<String?>(null)
 
-    /** A pairing link or a Taskdesk network join code (the camera app, or pasted): true when it was one. `done`: a
-     *  join code's result once it is known (true: paired), for the server setup's Connect (setup/). */
+    /** A pairing link or a Taskdesk network invite link (the camera app, or pasted): true when it was one. `done`: a
+     *  invite link's result once it is known (true: paired), for the server setup's Connect (setup/). */
     fun pair(link: String, done: ((Boolean) -> Unit)? = null): Boolean {
         Pairing.parseJoin(link)?.let { join(it, done); return true }
         val p = Pairing.parse(link) ?: return false
@@ -193,7 +193,7 @@ class Store(app: Application) : AndroidViewModel(app) {
     }
 
     /**
-     * A join code: a fresh node joins the server's network with the one-time key (its old keys for that server go
+     * An invite link: a fresh node joins the server's network with the one-time key (its old keys for that server go
      * first), and only when it is up and the phone listener answers does the pairing count. A computer's code
      * (`Join.needsToken`, docs/phone-setup.md) joins the web UI (port 80) first, asks there for this phone's own token
      * (`POST /api/mobile/token`) and then talks to the phone listener the answer names. The node keeps its keys for
@@ -219,8 +219,8 @@ class Store(app: Application) : AndroidViewModel(app) {
             } catch (e: Exception) {
                 failedKey = j.key
                 MeshNode.forget(link)
-                joinError.value = tr("Cannot join: {error}", "error" to (e.message ?: tr("Could not join")).trimEnd().let { if (it.endsWith('.')) it else "$it." }) +
-                    " " + tr("Join codes work once and for 30 minutes.")
+                joinError.value = tr("Cannot connect: {error}", "error" to (e.message ?: tr("Could not connect")).trimEnd().let { if (it.endsWith('.')) it else "$it." }) +
+                    " " + tr("Invite links work once and for 30 minutes.")
                 done?.invoke(false)
             } finally {
                 joining.value = false

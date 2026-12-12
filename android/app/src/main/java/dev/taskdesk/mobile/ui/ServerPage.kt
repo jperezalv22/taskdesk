@@ -211,7 +211,7 @@ fun ServerPage(api: Api, pairing: Pairing, me: Me?, offline: Boolean, onDisconne
 
         item { Head(tr("Switch or disconnect")) }
         item { SettingsRow(if (isServer) tr("Disconnect from the server") else tr("Disconnect from Taskdesk"), danger = true, chevron = false) { disconnecting = true } }
-        item { SetFoot(if (isServer) tr("This phone forgets the server. To switch to another server, disconnect and connect to it: press ⇧I in Taskdesk on your computer and scan the code, or open a join code of the Taskdesk network.") else tr("This phone forgets Taskdesk. To switch to another server, disconnect and connect to it: press ⇧I in Taskdesk on your computer and scan the code, or open a join code of the Taskdesk network.")) }
+        item { SetFoot(if (isServer) tr("This phone forgets the server. To switch to another server, disconnect and connect to it: press ⇧I in Taskdesk on your computer and scan the code, or open an invite link of the Taskdesk network.") else tr("This phone forgets Taskdesk. To switch to another server, disconnect and connect to it: press ⇧I in Taskdesk on your computer and scan the code, or open an invite link of the Taskdesk network.")) }
     }
 
     if (disconnecting) AlertDialog(

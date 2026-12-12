@@ -1,7 +1,7 @@
 {
   "The server sent no phone token.": "Der Server hat kein Telefon-Token geschickt.",
-  "Cannot join: {error}": "Beitreten geht nicht: {error}",
-  "Join codes work once and for 30 minutes.": "Beitrittscodes gelten einmal und 30 Minuten lang.",
+  "Cannot connect: {error}": "Verbinden nicht möglich: {error}",
+  "Invite links work once and for 30 minutes.": "Einladungslinks gelten einmal und 30 Minuten lang.",
   "Starting": "Startet",
   "Create my server": "Meinen Server erstellen",
   "Connect to your new server?": "Mit deinem neuen Server verbinden?",
@@ -73,6 +73,6 @@
   "Taskdesk Cloud": "Taskdesk Cloud",
   "Coming soon": "Kommt bald",
   "Scan any Taskdesk code: your server's setup code, a computer code or a phone code from Settings › Places › Taskdesk network. Server in your tailnet instead? Press ⇧I on your computer and scan that code with Tailscale on.": "Scanne einen beliebigen Taskdesk-Code: den Einrichtungscode deines Servers, einen Computer-Code oder einen Telefon-Code aus Einstellungen › Orte › Taskdesk-Netzwerk. Server stattdessen in deinem Tailnet? Drück ⇧I auf deinem Computer und scanne diesen Code mit eingeschaltetem Tailscale.",
-  "Joining your server…": "Tritt deinem Server bei…",
+  "Connecting to your server…": "Verbinde mit deinem Server …",
   "This can take up to a minute.": "Das kann bis zu einer Minute dauern."
 }
